@@ -7,8 +7,10 @@ Moderne, selbst gehostete Gäste-WLAN-Landingpage mit automatisch generiertem QR
 - Öffentliche, responsive WLAN-Landingpage
 - QR-Code für Android und iOS
 - QR-Code als PNG herunterladen
-- WLAN-Name, Passwort, Verschlüsselung und versteckte SSID verwalten
-- Gäste-WLAN öffentlich ein- und ausschalten
+- Mehrere WLANs im Adminbereich verwalten
+- Ein WLAN als einziges öffentliches Gäste-WLAN markieren
+- WLAN-Name, Passwort, Verschlüsselung und versteckte SSID je Netzwerk verwalten
+- Gäste-WLAN öffentlich ein- und ausschalten, ohne andere Netzwerke offenzulegen
 - Admin-Login mit Benutzername und Passwort
 - Passwort-Hashing mit bcrypt, Session-Cookies und Login-Rate-Limit
 - WLAN-Konfiguration und Sessions persistent im Docker-Volume speichern
@@ -96,11 +98,11 @@ Auch bei dieser Methode müssen `SESSION_SECRET` und `ADMIN_PASSWORD` unter den 
 
 ## Speicherung
 
-Die Konfiguration liegt im persistenten Volume `guest-wifi-data` unter `/data/wifi.json`. Die Datei enthält das WLAN-Passwort im Klartext, da es für den WLAN-QR-Code benötigt wird. Das Volume muss deshalb geschützt und in Backups aufgenommen werden. Die Datei wird mit restriktiven Dateirechten angelegt.
+Die Konfiguration aller Netzwerke liegt im persistenten Volume `guest-wifi-data` unter `/data/wifi.json`. Die Datei enthält die WLAN-Passwörter im Klartext, da sie für die QR-Code-Erstellung benötigt werden. Das Volume muss deshalb geschützt und in Backups aufgenommen werden. Die Datei wird mit restriktiven Dateirechten angelegt. Bestehende Konfigurationen mit nur einem WLAN werden beim Start automatisch übernommen und als Gäste-WLAN markiert.
 
 ## Sicherheit
 
-- Die öffentliche Seite zeigt absichtlich SSID und WLAN-Passwort an. Jeder Besucher der Seite kann sich mit dem Gäste-WLAN verbinden.
+- Die öffentliche Seite und die QR-Code-Endpunkte geben ausschließlich das im Adminbereich markierte, aktivierte Gäste-WLAN aus. Alle anderen WLAN-Zugangsdaten bleiben dem geschützten Adminbereich vorbehalten.
 - Admin-Passwörter werden mit bcrypt gehasht; das WLAN-Passwort muss für die QR-Code-Erstellung im Datenvolume gespeichert werden.
 - Niemals echte Zugangsdaten, `.env`-Dateien oder Secrets in GitHub committen.
 - Die Anwendung nicht ungeschützt ins Internet veröffentlichen. Für externen Zugriff HTTPS über einen Reverse Proxy verwenden.
@@ -110,3 +112,4 @@ Die Konfiguration liegt im persistenten Volume `guest-wifi-data` unter `/data/wi
 ## Lizenz
 
 MIT
+
