@@ -8,7 +8,8 @@
 </header>
 <main class="admin-wrap">
   <div class="eyebrow">VERWALTUNG</div><h1>Adminbereich</h1><p class="intro">Dein Gäste-WLAN auf einen Blick.</p>
-  <section class="admin-card" id="login-card">
+  <p class="admin-card muted" id="auth-loading" role="status">Anmeldestatus wird geprüft …</p>
+  <section class="admin-card hidden" id="login-card">
     <h2>Anmelden</h2><p class="muted">Melde dich an, um die WLAN-Einstellungen zu verwalten.</p>
     <form id="login-form"><label>Benutzername<input name="username" autocomplete="username" required></label><label>Passwort<input name="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Anmelden</button><p class="form-error" id="login-error"></p></form>
   </section>
