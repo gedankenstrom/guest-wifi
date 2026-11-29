@@ -59,7 +59,7 @@ app.use(session({
 }));
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: "draft-7", legacyHeaders: false });
 app.use(express.static(path.join(__dirname, "public"), { setHeaders: (res, filePath) => {
-  if (["admin.html", "admin.js", "admin.css", "index.html", "public.js", "style.css"].some(file => filePath.endsWith(file))) res.setHeader("Cache-Control", "no-store");
+  if (["admin.html", "admin.js", "admin.css", "index.html", "public.js", "style.css", "favicon.svg"].some(file => filePath.endsWith(file))) res.setHeader("Cache-Control", "no-store");
 } }));
 const requireAdmin = (req, res, next) => req.session?.admin === true ? next() : res.status(401).json({ error: "Nicht angemeldet." });
 const validText = (v, max) => typeof v === "string" && v.trim().length > 0 && v.length <= max;
