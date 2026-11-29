@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id);let currentPassword="";
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
+function configureSessionActions(isAdmin){const actions=$("session-actions"),adminLink=$("admin-link"),logout=$("logout-link");adminLink.classList.toggle("hidden",isAdmin);logout.classList.toggle("hidden",!isAdmin);actions.classList.remove("hidden")}
 async function copyText(text){
   if(!text)throw Error("Kein Passwort vorhanden");
   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
@@ -10,6 +11,7 @@ async function copyText(text){
   let copied=false;try{copied=document.execCommand("copy")}finally{field.remove()}
   if(!copied)throw Error("Kopieren fehlgeschlagen");
 }
+$("logout-link").addEventListener("click",async()=>{const button=$("logout-link");button.disabled=true;try{const r=await fetch("/api/logout",{method:"POST",cache:"no-store"});if(!r.ok)throw Error();window.location.assign("/")}catch{toast("Abmelden fehlgeschlagen. Bitte versuche es erneut.");button.disabled=false}});
 function renderAdminNetworks(networks){
   const section=$("admin-networks"),list=$("admin-network-list");section.classList.remove("hidden");
   const others=networks.filter(network=>!network.guest);
@@ -28,6 +30,7 @@ function renderAdminNetworks(networks){
 }
 async function init(){try{
   const r=await fetch("/api/public",{cache:"no-store"}),d=await r.json();
+  configureSessionActions(d.admin===true);
   if(d.admin){const admin=await fetch("/api/admin",{cache:"no-store"});if(admin.ok)renderAdminNetworks((await admin.json()).networks||[])}
   if(!d.enabled){$("qr").remove();$("ssid").textContent="Derzeit nicht verfügbar";$("password").textContent="";$("download").disabled=true;$("copy").disabled=true;return}
   currentPassword=d.password||"";$("ssid").textContent=d.ssid;$("password").textContent=d.password;
