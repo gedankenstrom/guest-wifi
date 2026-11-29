@@ -14,12 +14,9 @@
   </section>
   <section class="admin-card hidden" id="settings-card">
     <div class="settings-head"><div><h2>WLAN-Einstellungen</h2><p class="muted">Deine Änderungen werden direkt übernommen.</p></div><button class="logout" id="logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>Abmelden</button></div>
-    <form id="settings-form">
-      <label>WLAN-Name (SSID)<input name="ssid" maxlength="32" required></label>
-      <label>WLAN-Passwort<div class="pass-wrap"><input name="password" id="wifi-password" type="password" maxlength="63" autocomplete="new-password"><button type="button" class="reveal" id="reveal" aria-label="Passwort anzeigen" title="Passwort anzeigen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></label>
-      <label>Verschlüsselung<select name="security"><option value="WPA">WPA / WPA2 / WPA3</option><option value="nopass">Offenes WLAN (ohne Passwort)</option></select></label>
-      <label class="check"><input type="checkbox" name="hidden"> Versteckte SSID</label>
-      <label class="check"><input type="checkbox" name="enabled"> Gäste-WLAN öffentlich anzeigen</label>
+    <p class="muted network-help">Hinterlege alle WLANs. Nur das markierte Gäste-WLAN wird auf der öffentlichen Seite und im QR-Code angezeigt.</p>
+    <form id="settings-form"><div id="network-list"></div>
+      <button class="add-network" id="add-network" type="button">＋ WLAN hinzufügen</button>
       <button class="primary" type="submit">Änderungen speichern</button><p class="form-error" id="settings-error"></p><p class="success" id="settings-success"></p>
     </form>
     <div class="qr-preview"><div><strong>QR-Code</strong><p class="muted">Wird automatisch aktualisiert.</p></div><a href="/api/qr.png" download="guest-wifi-qr.png" class="download-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg> PNG laden</a></div>
