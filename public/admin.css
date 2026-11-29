@@ -3,5 +3,3 @@
 @media(max-width:680px){.admin-card input:not([type=checkbox]),.admin-card select{font-size:16px}}
 .network-card .qr-preview{margin-top:4px;padding-top:14px}
 .network-card .qr-preview.hidden{display:none}
-.network-title{display:flex;align-items:center;gap:8px}.guest-star{color:#d49a19;display:inline-flex;align-items:center}.guest-star svg{width:16px;height:16px;fill:currentColor}
-.network-title .guest-star.hidden{display:none}

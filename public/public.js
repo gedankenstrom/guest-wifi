@@ -32,7 +32,7 @@ async function init(){try{
   const r=await fetch("/api/public",{cache:"no-store"}),d=await r.json();
   configureSessionActions(d.admin===true);
   if(d.admin){const admin=await fetch("/api/admin",{cache:"no-store"});if(admin.ok)renderAdminNetworks((await admin.json()).networks||[])}
-  if(!d.enabled){$("qr").remove();$("ssid").textContent="Derzeit nicht verfügbar";$("guest-favorite").classList.add("hidden");$("password").textContent="";$("download").disabled=true;$("copy").disabled=true;return}
+  if(!d.enabled){$("qr").remove();$("ssid").textContent="Derzeit nicht verfügbar";$("password").textContent="";$("download").disabled=true;$("copy").disabled=true;return}
   currentPassword=d.password||"";$("ssid").textContent=d.ssid;$("password").textContent=d.password;
   const q=await fetch("/api/qr",{cache:"no-store"});if(!q.ok)throw Error();$("qr").src=(await q.json()).dataUrl;
 }catch(e){document.querySelector(".public-wrap").innerHTML='<div class="error">Das Gäste-WLAN ist momentan nicht verfügbar. Bitte versuche es später erneut.</div>'}}
