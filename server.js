@@ -58,7 +58,9 @@ app.use(session({
   cookie: { httpOnly: true, sameSite: "strict", secure: process.env.COOKIE_SECURE === "true", maxAge: 8 * 60 * 60 * 1000 }
 }));
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: "draft-7", legacyHeaders: false });
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "public"), { setHeaders: (res, filePath) => {
+  if (filePath.endsWith("admin.html") || filePath.endsWith("admin.js")) res.setHeader("Cache-Control", "no-store");
+} }));
 const requireAdmin = (req, res, next) => req.session?.admin === true ? next() : res.status(401).json({ error: "Nicht angemeldet." });
 const validText = (v, max) => typeof v === "string" && v.trim().length > 0 && v.length <= max;
 
