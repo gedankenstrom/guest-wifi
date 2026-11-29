@@ -2,4 +2,4 @@
 .network-help{margin:0 0 16px}.network-card{border:1px solid var(--line);border-radius:14px;padding:17px;display:grid;gap:14px;margin-bottom:12px}.network-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.network-head h3{font-size:15px;margin:0}.remove-network{border:0;background:none;color:#c74642;font:12px inherit;cursor:pointer;padding:5px}.guest-choice{border-top:1px solid var(--line);padding-top:12px}.add-network{border:1px dashed #b8b8be;border-radius:10px;background:#fff;color:var(--blue);padding:12px;font:600 13px inherit;cursor:pointer}.add-network:hover{background:#f5f9ff;border-color:var(--blue)}
 @media(max-width:680px){.admin-card input:not([type=checkbox]),.admin-card select{font-size:16px}}
 .network-card .qr-preview{margin-top:4px;padding-top:14px}
-node --check guest-wifi/public/admin.js.network-card .qr-preview.hidden{display:none}
+.network-card .qr-preview.hidden{display:none}
