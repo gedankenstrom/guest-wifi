@@ -66,10 +66,11 @@ const validText = (v, max) => typeof v === "string" && v.trim().length > 0 && v.
 
 app.get("/api/public", (req, res) => {
   res.set("Cache-Control", "no-store");
+  const admin = req.session?.admin === true;
   const wifi = networks.find(network => network.guest);
-  if (!wifi) return res.json({ enabled: false, title: process.env.PUBLIC_TITLE || "Gäste-WLAN", subtitle: "Das Gäste-WLAN ist derzeit nicht verfügbar." });
-  if (!wifi.enabled || !wifi.ssid || (!wifi.password && wifi.security !== "nopass")) return res.json({ enabled: false, title: process.env.PUBLIC_TITLE || "Gäste-WLAN", subtitle: "Das Gäste-WLAN ist derzeit nicht verfügbar." });
-  res.json({ enabled: true, title: process.env.PUBLIC_TITLE || "Willkommen im Gäste-WLAN", subtitle: process.env.PUBLIC_SUBTITLE || "Scannen und direkt verbinden.", ssid: wifi.ssid, password: wifi.password, security: wifi.security, hidden: wifi.hidden });
+  if (!wifi) return res.json({ enabled: false, admin, title: process.env.PUBLIC_TITLE || "Gäste-WLAN", subtitle: "Das Gäste-WLAN ist derzeit nicht verfügbar." });
+  if (!wifi.enabled || !wifi.ssid || (!wifi.password && wifi.security !== "nopass")) return res.json({ enabled: false, admin, title: process.env.PUBLIC_TITLE || "Gäste-WLAN", subtitle: "Das Gäste-WLAN ist derzeit nicht verfügbar." });
+  res.json({ enabled: true, admin, title: process.env.PUBLIC_TITLE || "Willkommen im Gäste-WLAN", subtitle: process.env.PUBLIC_SUBTITLE || "Scannen und direkt verbinden.", ssid: wifi.ssid, password: wifi.password, security: wifi.security, hidden: wifi.hidden });
 });
 app.post("/api/login", loginLimiter, async (req, res) => {
   const { username, password } = req.body || {};
